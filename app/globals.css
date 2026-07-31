@@ -1,33 +1,323 @@
-body {
-  margin: 0;
-  background: #000;
-  color: #fff;
-  font-family: Inter, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+:root {
+  --bg: #000;
+  --surface: #0d0d0d;
+  --border: rgba(255,255,255,.08);
+  --border-hover: rgba(255,255,255,.22);
+  --text: #fff;
+  --muted: #9d9d9d;
 }
 
-.service-card {
-  border: 1px solid #1f1f1f;
-  padding: 18px;
-  font-size: 14px;
-  opacity: 0.85;
-  transition: all 0.25s ease;
-  cursor: default;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-.service-card:hover {
-  border-color: #444;
-  transform: translateY(-2px);
-  opacity: 1;
+html{
+  scroll-behavior:smooth;
 }
 
-.blog-card {
-  border: 1px solid #222;
-  padding: 20px;
-  transition: all 0.25s ease;
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:-0.2px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 
-.blog-card:hover {
-  border-color: #444;
-  transform: translateY(-2px);
+::selection{
+  background:white;
+  color:black;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+  transition:.35s cubic-bezier(.16,1,.3,1);
+}
+
+img{
+  display:block;
+  max-width:100%;
+}
+
+section{
+  animation:fadeUp .9s ease both;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(32px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ---------------- NAV ---------------- */
+
+nav{
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+nav a{
+  position:relative;
+  opacity:.65;
+  transition:all .35s cubic-bezier(.16,1,.3,1);
+}
+
+nav a:hover{
+  opacity:1;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:100%;
+  height:1px;
+  background:white;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+
+nav a:hover::after{
+  transform:scaleX(1);
+}
+
+/* ---------------- LOGO ---------------- */
+
+.logo{
+  transition:
+  transform .5s cubic-bezier(.16,1,.3,1),
+  opacity .35s ease;
+}
+
+.logo:hover{
+  transform:rotate(-6deg) scale(1.04);
+  opacity:.85;
+}
+
+/* ---------------- HERO ---------------- */
+
+h1{
+  font-weight:600;
+}
+
+h2{
+  font-weight:500;
+}
+
+p{
+  transition:color .35s ease;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.service-card{
+  position:relative;
+
+  border:1px solid var(--border);
+
+  padding:34px;
+
+  background:rgba(255,255,255,.02);
+
+  transition:
+  transform .45s cubic-bezier(.16,1,.3,1),
+  border-color .45s,
+  background .45s,
+  box-shadow .45s;
+}
+
+.service-card:hover{
+
+  transform:
+  translateY(-8px);
+
+  border-color:var(--border-hover);
+
+  background:rgba(255,255,255,.045);
+
+  box-shadow:
+  0 30px 60px rgba(0,0,0,.45);
+
+}
+
+.service-card h2{
+
+  transition:.35s;
+
+}
+
+.service-card:hover h2{
+
+  letter-spacing:-1.5px;
+
+}
+
+.service-card p{
+
+  transition:.35s;
+
+}
+
+.service-card:hover p{
+
+  color:white;
+
+}
+
+/* ---------------- LINKS ---------------- */
+
+a:hover{
+
+  color:white;
+
+}
+
+/* ---------------- EMAIL ---------------- */
+
+[href^="mailto"]{
+
+  position:relative;
+
+}
+
+[href^="mailto"]::after{
+
+  content:"";
+
+  position:absolute;
+
+  left:0;
+
+  bottom:-6px;
+
+  width:100%;
+
+  height:1px;
+
+  background:white;
+
+  transform:scaleX(0);
+
+  transform-origin:left;
+
+  transition:.35s cubic-bezier(.16,1,.3,1);
+
+}
+
+[href^="mailto"]:hover::after{
+
+  transform:scaleX(1);
+
+}
+
+/* ---------------- SCROLLBAR ---------------- */
+
+::-webkit-scrollbar{
+
+  width:9px;
+
+}
+
+::-webkit-scrollbar-track{
+
+  background:#000;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+  background:#333;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+  background:#666;
+
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width:1000px){
+
+h1{
+
+font-size:58px !important;
+
+line-height:1.05 !important;
+
+}
+
+h2{
+
+font-size:38px !important;
+
+}
+
+p{
+
+font-size:18px !important;
+
+}
+
+main>div{
+
+padding:130px 28px 90px !important;
+
+}
+
+.service-card{
+
+padding:28px;
+
+}
+
+}
+
+@media (max-width:700px){
+
+nav{
+
+padding:18px 22px !important;
+
+}
+
+h1{
+
+font-size:44px !important;
+
+letter-spacing:-2px !important;
+
+}
+
+h2{
+
+font-size:30px !important;
+
+}
+
+p{
+
+font-size:17px !important;
+
+line-height:1.8 !important;
+
+}
+
+main>div{
+
+padding:110px 22px 70px !important;
+
+}
+
 }
