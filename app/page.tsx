@@ -1,8 +1,11 @@
+import Reveal from "@/components/Reveal";
+import Link from "next/link";
+
 export default function Home() {
-  const sections = [
+  const philosophy = [
     {
       title: "We help businesses grow.",
-      body: "Whether that's entering new markets, unlocking new opportunities or building partnerships that matter.",
+      body: "Whether entering new markets, securing capital or identifying new opportunities, we help ambitious organisations achieve sustainable growth.",
     },
     {
       title: "We solve complex problems.",
@@ -10,7 +13,22 @@ export default function Home() {
     },
     {
       title: "We create momentum.",
-      body: "Helping organisations move from ambition to action through disciplined execution and experienced support.",
+      body: "Working alongside founders, executives and investors to turn ambition into measurable outcomes.",
+    },
+  ];
+
+  const capabilities = [
+    {
+      title: "Business Growth",
+      body: "Supporting ambitious organisations as they expand, scale and unlock sustainable opportunities.",
+    },
+    {
+      title: "Fundraising & Structuring",
+      body: "Helping founders, investors and stakeholders structure transactions, raise capital and position businesses for investment.",
+    },
+    {
+      title: "Transformation & Turnaround",
+      body: "Supporting organisations through periods of change, repositioning and performance improvement.",
     },
   ];
 
@@ -23,213 +41,221 @@ export default function Home() {
           padding: "170px 40px 120px",
         }}
       >
-        {/* HERO */}
-
-        <section
-          style={{
-            minHeight: "70vh",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-          }}
-        >
-          <div
+        <Reveal>
+          <section
             style={{
-              fontSize: 14,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-              opacity: .45,
-              marginBottom: 28,
+              minHeight: "72vh",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
             }}
           >
-            Independent Business Advisory
-          </div>
-
-          <h1
-            style={{
-              fontSize: 92,
-              lineHeight: .96,
-              letterSpacing: "-5px",
-              maxWidth: 900,
-              margin: 0,
-            }}
-          >
-            We partner with ambitious businesses.
-          </h1>
-
-          <p
-            style={{
-              marginTop: 48,
-              maxWidth: 760,
-              fontSize: 26,
-              lineHeight: 1.8,
-              color: "#a0a0a0",
-            }}
-          >
-            Not as consultants.
-            <br />
-            <br />
-            As trusted advisors.
-            <br />
-            <br />
-            Working alongside founders, executives and investors to
-            navigate complexity, unlock opportunity and create lasting
-            value.
-          </p>
-        </section>
-
-        {/* WHAT WE DO */}
-
-        <section
-          style={{
-            marginTop: 140,
-          }}
-        >
-          {sections.map((item) => (
             <div
-              key={item.title}
               style={{
-                padding: "70px 0",
-                borderTop: "1px solid rgba(255,255,255,.08)",
+                fontSize: 14,
+                letterSpacing: 3,
+                textTransform: "uppercase",
+                opacity: 0.45,
+                marginBottom: 30,
               }}
             >
-              <h2
+              Multidisciplinary Business Advisory
+            </div>
+
+            <h1
+              style={{
+                fontSize: 92,
+                lineHeight: 0.95,
+                letterSpacing: "-5px",
+                maxWidth: 900,
+                margin: 0,
+              }}
+            >
+              We partner with ambitious businesses.
+            </h1>
+
+            <div
+              style={{
+                marginTop: 70,
+                maxWidth: 760,
+              }}
+            >
+              <div
                 style={{
-                  fontSize: 52,
-                  marginBottom: 26,
-                  letterSpacing: "-2px",
+                  fontSize: 34,
+                  lineHeight: 1.45,
+                  marginBottom: 28,
                 }}
               >
-                {item.title}
-              </h2>
+                Not just consultants.
+                <br />
+                <strong style={{ fontWeight: 600 }}>
+                  Trusted advisors.
+                </strong>
+              </div>
 
               <p
                 style={{
-                  maxWidth: 720,
+                  color: "#9f9f9f",
                   fontSize: 22,
                   lineHeight: 1.9,
-                  color: "#9f9f9f",
                 }}
               >
-                {item.body}
+                We work alongside founders, executives and investors through
+                periods of growth, fundraising, transformation and complex
+                strategic change.
               </p>
             </div>
-          ))}
-        </section>
+          </section>
+        </Reveal>
 
-        {/* EXPERIENCE */}
-
-        <section
-          style={{
-            marginTop: 120,
-            paddingTop: 70,
-            borderTop: "1px solid rgba(255,255,255,.08)",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 14,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-              opacity: .45,
-              marginBottom: 40,
-            }}
-          >
-            Selected Experience
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
-              gap: 24,
-            }}
-          >
-            {[
-              "Business Growth",
-              "Capital Raising",
-              "Business Transformation",
-              "Turnaround",
-              "Strategic Partnerships",
-              "International Projects",
-            ].map((item) => (
-              <div key={item} className="service-card">
+        <Reveal>
+          <section style={{ marginTop: 120 }}>
+            {philosophy.map((item) => (
+              <div
+                key={item.title}
+                style={{
+                  padding: "70px 0",
+                  borderTop: "1px solid rgba(255,255,255,.08)",
+                }}
+              >
                 <h2
                   style={{
-                    fontSize: 30,
-                    marginBottom: 12,
+                    fontSize: 52,
+                    letterSpacing: "-2px",
+                    marginBottom: 24,
                   }}
                 >
-                  {item}
+                  {item.title}
                 </h2>
 
                 <p
                   style={{
-                    color: "#8f8f8f",
-                    lineHeight: 1.8,
+                    maxWidth: 760,
+                    color: "#9f9f9f",
+                    fontSize: 22,
+                    lineHeight: 1.9,
                   }}
                 >
-                  Experience supporting organisations through complex strategic, commercial and operational challenges.
+                  {item.body}
                 </p>
               </div>
             ))}
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* CONTACT */}
-
-        <section
-          style={{
-            marginTop: 160,
-            paddingTop: 70,
-            borderTop: "1px solid rgba(255,255,255,.08)",
-          }}
-        >
-          <div
+        <Reveal>
+          <section
             style={{
-              fontSize: 14,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-              opacity: .45,
+              marginTop: 130,
+              paddingTop: 70,
+              borderTop: "1px solid rgba(255,255,255,.08)",
             }}
           >
-            Need support?
-          </div>
+            <div
+              style={{
+                fontSize: 14,
+                letterSpacing: 3,
+                textTransform: "uppercase",
+                opacity: 0.45,
+                marginBottom: 50,
+              }}
+            >
+              Where we add value
+            </div>
 
-          <h2
+            {capabilities.map((item) => (
+              <div
+                key={item.title}
+                style={{
+                  padding: "42px 0",
+                  borderTop: "1px solid rgba(255,255,255,.08)",
+                }}
+              >
+                <h2
+                  style={{
+                    fontSize: 38,
+                    marginBottom: 16,
+                  }}
+                >
+                  {item.title}
+                </h2>
+
+                <p
+                  style={{
+                    maxWidth: 720,
+                    color: "#9f9f9f",
+                    fontSize: 20,
+                    lineHeight: 1.9,
+                  }}
+                >
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <section
             style={{
-              fontSize: 60,
-              marginTop: 24,
-              marginBottom: 30,
-              letterSpacing: "-2px",
+              marginTop: 160,
+              paddingTop: 70,
+              borderTop: "1px solid rgba(255,255,255,.08)",
             }}
           >
-            Let's start a conversation.
-          </h2>
+            <h2
+              style={{
+                fontSize: 58,
+                letterSpacing: "-2px",
+                marginBottom: 24,
+              }}
+            >
+              Let's start a conversation.
+            </h2>
 
-          <p
-            style={{
-              maxWidth: 700,
-              color: "#9f9f9f",
-              fontSize: 22,
-              lineHeight: 1.9,
-              marginBottom: 40,
-            }}
-          >
-            Every business reaches moments where experience makes the
-            difference. We'd welcome the opportunity to discuss yours.
-          </p>
+            <p
+              style={{
+                maxWidth: 700,
+                color: "#9f9f9f",
+                fontSize: 22,
+                lineHeight: 1.9,
+                marginBottom: 44,
+              }}
+            >
+              Every business reaches moments where experience makes the
+              difference. We'd welcome the opportunity to discuss yours.
+            </p>
 
-          <a
-            href="mailto:hello@kasai.co.za"
-            style={{
-              fontSize: 34,
-              fontWeight: 600,
-            }}
-          >
-            hello@kasai.co.za
-          </a>
-        </section>
+            <div
+              style={{
+                display: "flex",
+                gap: 40,
+                flexWrap: "wrap",
+              }}
+            >
+              <Link
+                href="/contact"
+                style={{
+                  fontSize: 24,
+                  fontWeight: 600,
+                }}
+              >
+                Contact Kasai
+              </Link>
+
+              <Link
+                href="/insights"
+                style={{
+                  fontSize: 24,
+                  color: "#9f9f9f",
+                }}
+              >
+                Browse Insights
+              </Link>
+            </div>
+          </section>
+        </Reveal>
       </div>
     </main>
   );

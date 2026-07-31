@@ -1,47 +1,169 @@
-import { notFound } from "next/navigation";
+"use client";
 
-const posts: Record<string, { title: string; content: string }> = {
-  "ai-governance": {
-    title: "AI Governance in Enterprise",
-    content:
-      "Most AI initiatives fail not because of technology, but because governance frameworks are not defined early. Enterprises need control layers around data, models, and decision automation before scaling."
+import { useMemo, useState } from "react";
+
+const articles = [
+  {
+    date: "31 Jul 2026",
+    source: "Business Day",
+    headline:
+      "Manufacturing confidence edges higher despite continued power constraints",
+    url: "https://www.businesslive.co.za/",
   },
-  "system-risk": {
-    title: "System Implementation Risk",
-    content:
-      "Post go-live environments often fail due to weak testing, unclear ownership, and insufficient validation of business processes under real conditions."
+  {
+    date: "30 Jul 2026",
+    source: "Moneyweb",
+    headline:
+      "SMEs remain cautious as borrowing costs continue to weigh on expansion",
+    url: "https://www.moneyweb.co.za/",
   },
-  "identity-access": {
-    title: "Identity & Access Governance",
-    content:
-      "Access control remains one of the most underestimated enterprise risks. Poor IAM design leads to compliance failures and operational exposure."
-  }
-};
+  {
+    date: "29 Jul 2026",
+    source: "Engineering News",
+    headline:
+      "KwaZulu-Natal logistics investment expected to support regional growth",
+    url: "https://www.engineeringnews.co.za/",
+  },
+  {
+    date: "28 Jul 2026",
+    source: "BusinessTech",
+    headline:
+      "Government outlines new measures aimed at improving ease of doing business",
+    url: "https://businesstech.co.za/",
+  },
+  {
+    date: "27 Jul 2026",
+    source: "News24 Business",
+    headline:
+      "Small businesses continue adapting to shifting consumer demand",
+    url: "https://www.news24.com/fin24",
+  },
+];
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const post = posts[params.slug];
+export default function InsightsPage() {
+  const [search, setSearch] = useState("");
 
-  if (!post) return notFound();
+  const filtered = useMemo(() => {
+    return articles.filter((article) =>
+      (
+        article.headline +
+        article.source +
+        article.date
+      )
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    );
+  }, [search]);
 
   return (
-    <main style={{
-      padding: "140px 40px",
-      maxWidth: "800px",
-      margin: "0 auto",
-      backgroundColor: "#000",
-      color: "#fff",
-      minHeight: "100vh"
-    }}>
-      <h1 style={{ fontSize: "42px" }}>{post.title}</h1>
+    <main>
+      <div
+        style={{
+          maxWidth: "980px",
+          margin: "0 auto",
+          padding: "170px 40px 120px",
+        }}
+      >
+        <div
+          style={{
+            fontSize: 14,
+            letterSpacing: 3,
+            textTransform: "uppercase",
+            opacity: .45,
+            marginBottom: 24,
+          }}
+        >
+          Insights
+        </div>
 
-      <p style={{
-        marginTop: "30px",
-        opacity: 0.75,
-        lineHeight: 1.7,
-        fontSize: "16px"
-      }}>
-        {post.content}
-      </p>
+        <h1
+          style={{
+            fontSize: 72,
+            lineHeight: 1,
+            letterSpacing: "-4px",
+            marginBottom: 28,
+          }}
+        >
+          Insights
+        </h1>
+
+        <p
+          style={{
+            maxWidth: 700,
+            color: "#9f9f9f",
+            fontSize: 22,
+            lineHeight: 1.8,
+            marginBottom: 60,
+          }}
+        >
+          Curated news and developments shaping business, industry and
+          the economy, with a focus on South Africa and KwaZulu-Natal.
+        </p>
+
+        <input
+          type="text"
+          placeholder="Search insights..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "18px 22px",
+            marginBottom: 60,
+            borderRadius: 0,
+            border: "1px solid rgba(255,255,255,.12)",
+            background: "#0b0b0b",
+            color: "#fff",
+            fontSize: 18,
+            outline: "none",
+          }}
+        />
+
+        {filtered.length === 0 && (
+          <div
+            style={{
+              color: "#777",
+              padding: "50px 0",
+            }}
+          >
+            No insights found.
+          </div>
+        )}
+
+        {filtered.map((article) => (
+          <article
+            key={article.headline}
+            style={{
+              padding: "38px 0",
+              borderTop: "1px solid rgba(255,255,255,.08)",
+            }}
+          >
+            <a
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontSize: 28,
+                fontWeight: 600,
+                lineHeight: 1.4,
+                display: "block",
+                marginBottom: 18,
+                textDecoration: "none",
+              }}
+            >
+              {article.headline}
+            </a>
+
+            <div
+              style={{
+                color: "#8a8a8a",
+                fontSize: 15,
+              }}
+            >
+              {article.date} • {article.source}
+            </div>
+          </article>
+        ))}
+      </div>
     </main>
   );
 }
